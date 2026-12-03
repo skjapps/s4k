@@ -41,7 +41,7 @@ The controller supports adaptive switches (via 3.5mm jacks), features an OLED in
 - **Computer Software/** - PC-side code from the project
   - `assistive_input.py` - Assistive input prototype: webcam face/eye tracking (OpenCV, dlib, Keras) and offline voice commands (Vosk) for "left", "right", "button"
   - `PlayerController.cs` - Player controller script from the Unity game
-  - `pygame_demo.py` - Excerpt from the early Pygame prototype (sprite animation and fade effects)
+  - `pygame-prototype/` - The original Pygame version of the game, with webcam motion and speech input modules (see its README for setup and missing third-party assets)
 
 ### Product Documentation
 - **Product Images/** - Photos of controller prototypes and demonstrations
