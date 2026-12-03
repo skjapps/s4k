@@ -31,13 +31,11 @@ class AnimatedSprite(pygame.sprite.Sprite):
         if self.current_frame >= len(self.sprites):
             self.current_frame = 0
         self.image = self.sprites[int(self.current_frame)]
-        # Scale to the current rect size
-        self.image = pygame.transform.scale(self.image, self.rect.size)
+        self.image = pygame.transform.scale(self.image, self.rect.size)  # Scale to the current rect size
 
     def update(self, events=None):
         self.animate()
-        # Update rect based on stored position
-        self.rect = self.image.get_rect(topleft=self.position)
+        self.rect = self.image.get_rect(topleft=self.position)  # Update rect based on stored position
         self.mask = self.generate_mask()  # Regenerate mask after image change
         self.fade()
 
@@ -50,8 +48,7 @@ class AnimatedSprite(pygame.sprite.Sprite):
     def set_size(self, size):
         self.rect = self.image.get_rect(center=self.rect.center)  # Preserve center position
         self.image = pygame.transform.scale(self.original_image, size)
-        # Update rect based on stored position
-        self.rect = self.image.get_rect(topleft=self.position)
+        self.rect = self.image.get_rect(topleft=self.position)  # Update rect based on stored position
         self.mask = self.generate_mask()  # Regenerate mask after size change
 
     def set_animation_speed(self, speed):
@@ -92,4 +89,3 @@ class AnimatedSprite(pygame.sprite.Sprite):
     def fade_out(self, duration):
         self.fade_timer = duration
         self.fade_direction = "out"
-

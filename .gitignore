@@ -8,3 +8,9 @@ __pycache__/
 
 # Model files for the assistive input prototype
 Computer Software/data/
+
+# Third-party assets for the Pygame prototype that are not redistributed
+Computer Software/pygame-prototype/assets/accessibility/
+Computer Software/pygame-prototype/assets/game/fonts/
+Computer Software/pygame-prototype/assets/game/img/
+Computer Software/pygame-prototype/assets/game/sprites/PixelPlatformerArt/
