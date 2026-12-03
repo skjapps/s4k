@@ -1,0 +1,10 @@
+Pitch_Emails/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+
+# Model files for the assistive input prototype
+Computer Software/data/
