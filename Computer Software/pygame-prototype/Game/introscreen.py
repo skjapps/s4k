@@ -6,7 +6,7 @@ from animatablesprite import AnimatedSprite
 class IntroScreen(Screen):
     def __init__(self):
         super().__init__()
-        self.font = pygame.font.Font('assets/game/fonts/Grand9K Pixel.ttf', 36)
+        self.font = pygame.font.Font('assets/game/fonts/kenpixel.ttf', 32)
         # Hurry up intro lol
         self.speedup = False
 

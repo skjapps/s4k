@@ -13,11 +13,11 @@ class Gameplay(Screen):
         # Load background images as animated sprites
         super().__init__()
         self.background_blue = (
-            AnimatedSprite(sprite_folder='assets/game/sprites/PixelPlatformerArt/Parallax/blue/',
+            AnimatedSprite(sprite_folder='assets/game/sprites/Sky/blue/',
                            size=(640, 480),
                            animation_speed=0.5))
         self.background_dark = (
-            AnimatedSprite(sprite_folder='assets/game/sprites/PixelPlatformerArt/Parallax/red/',
+            AnimatedSprite(sprite_folder='assets/game/sprites/Sky/red/',
                            size=(640, 480),
                            animation_speed=0.5))
         self.rain = (

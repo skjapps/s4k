@@ -5,7 +5,7 @@ from screen import Screen
 class MainMenu(Screen):
     def __init__(self):
         super().__init__()
-        self.font = pygame.font.Font('assets/game/fonts/Grand9K Pixel.ttf', 36)
+        self.font = pygame.font.Font('assets/game/fonts/kenpixel.ttf', 32)
         # self.sprites.add()
 
     def render(self, screen):

@@ -1,9 +1,18 @@
 # Pygame imports
 import pygame
 
-# Accessibility Imports
-from Accessibility import speech
-from Accessibility import motion
+# Accessibility Imports (optional: the game still runs without the ML models,
+# webcam or microphone, using keyboard input only)
+try:
+    from Accessibility import speech
+except Exception as e:
+    speech = None
+    print(f"Speech input disabled: {e}")
+try:
+    from Accessibility import motion
+except Exception as e:
+    motion = None
+    print(f"Motion tracking disabled: {e}")
 
 # Game Screen Classes
 from introscreen import IntroScreen
@@ -41,7 +50,7 @@ class Program:
         self.clock = pygame.time.Clock()
 
         # FPS display font
-        self.fps_font = pygame.font.Font('assets/game/fonts/Grand9K Pixel.ttf', 24)
+        self.fps_font = pygame.font.Font('assets/game/fonts/kenpixel.ttf', 16)
 
         # Create a background surface with the same size as the window
         # Directory containing your image files
@@ -58,8 +67,18 @@ class Program:
         self.background = self.scale_to_fit(self.background, (960, 540))
 
         # ai
-        self.tracking = motion.EmotionEyeTracker()
-        self.speech_recogniser = speech.RealTimeSpeechRecognizer()
+        self.tracking = None
+        self.speech_recogniser = None
+        if motion is not None:
+            try:
+                self.tracking = motion.EmotionEyeTracker()
+            except Exception as e:
+                print(f"Motion tracking disabled: {e}")
+        if speech is not None:
+            try:
+                self.speech_recogniser = speech.RealTimeSpeechRecognizer()
+            except Exception as e:
+                print(f"Speech input disabled: {e}")
         self.motion_events = []
 
         # Define colours
@@ -99,11 +118,10 @@ class Program:
     def run(self):
         # Run ai models
         # Start motion tracking and speech recognition in separate threads
-        motion_thread = threading.Thread(target=self.track_emotion)
-        speech_thread = threading.Thread(target=self.recognize_speech)
-
-        motion_thread.start()
-        speech_thread.start()
+        if self.tracking is not None:
+            threading.Thread(target=self.track_emotion, daemon=True).start()
+        if self.speech_recogniser is not None:
+            threading.Thread(target=self.recognize_speech, daemon=True).start()
 
         # Different screens of the game
         # menu = MainMenu()
@@ -127,11 +145,13 @@ class Program:
             # ai
             self.motion_events = []
             # Visual
-            self.motion_events.append(self.tracking.get_current_emotion())
-            self.motion_events.append(self.tracking.get_left_eye_position())
-            self.motion_events.append(self.tracking.get_right_eye_position())
+            if self.tracking is not None:
+                self.motion_events.append(self.tracking.get_current_emotion())
+                self.motion_events.append(self.tracking.get_left_eye_position())
+                self.motion_events.append(self.tracking.get_right_eye_position())
             # Audio
-            self.motion_events.append(self.speech_recogniser.get_current_word())
+            if self.speech_recogniser is not None:
+                self.motion_events.append(self.speech_recogniser.get_current_word())
 
             # The display functions
             # Quit for x button
@@ -140,8 +160,10 @@ class Program:
             for event in events:
                 if event.type == pygame.QUIT:
                     # Close all threads
-                    self.speech_recogniser.exit()
-                    self.tracking.exit()
+                    if self.speech_recogniser is not None:
+                        self.speech_recogniser.stop_recognition()
+                    if self.tracking is not None:
+                        self.tracking.quit = True
                     pygame.quit()  # Quit Pygame
                     sys.exit()
                 if event.type == pygame.VIDEORESIZE:
